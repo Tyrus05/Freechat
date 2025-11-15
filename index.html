@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Freechat</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #chat { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; }
+        #userInput { width: 80%; padding: 5px; }
+        #sendBtn { padding: 5px 10px; }
+        .message { margin: 5px 0; }
+        .user { color: blue; }
+        .bot { color: green; }
+    </style>
+</head>
+<body>
+    <h2>Freechat</h2>
+    <div id="chat"></div>
+    <input type="text" id="userInput" placeholder="Écris quelque chose...">
+    <button id="sendBtn">Envoyer</button>
+
+    <script>
+        const chat = document.getElementById('chat');
+        const input = document.getElementById('userInput');
+        const button = document.getElementById('sendBtn');
+
+        function addMessage(sender, text) {
+            const msg = document.createElement('div');
+            msg.className = 'message ' + sender;
+            msg.textContent = text;
+            chat.appendChild(msg);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function chatbotResponse(message) {
+            message = message.toLowerCase();
+            if (message.includes("bonjour")) return "Salut !";
+            if (message.includes("ça va")) return "Ça va bien, merci ! Et toi ?";
+            if (message.includes("au revoir") || message.includes("quit")) return "Au revoir !";
+            if (message.includes("a")) return "bcdefghijkmlnopqrstuvwxyz";
+            return "Je ne comprends pas…";
+        }
+
+        function sendMessage() {
+            const userMessage = input.value.trim();
+            if (!userMessage) return;
+            addMessage('user', userMessage);
+
+            const botMessage = chatbotResponse(userMessage);
+            addMessage('bot', botMessage);
+
+            if (botMessage === "Au revoir !") {
+                input.disabled = true;
+                button.disabled = true;
+            }
+
+            input.value = '';
+            input.focus();
+        }
+
+        button.addEventListener('click', sendMessage);
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
